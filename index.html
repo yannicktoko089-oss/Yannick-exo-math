@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Maths Pro - 1ère C</title>
+    <style>
+        /* Design Style Dark Mode / Gaming */
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            background-color: #0b0e11;
+            color: #ffffff;
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+        .container {
+            background: #1c2128;
+            padding: 25px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            width: 90%;
+            max-width: 400px;
+            border: 1px solid #30363d;
+        }
+        h1 {
+            color: #00ff7f;
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+            text-shadow: 0 0 10px rgba(0, 255, 127, 0.3);
+        }
+        .section {
+            margin-bottom: 20px;
+            text-align: left;
+        }
+        label {
+            display: block;
+            font-size: 0.9rem;
+            color: #8b949e;
+            margin-bottom: 5px;
+        }
+        .input-row {
+            display: flex;
+            gap: 10px;
+        }
+        input {
+            width: 100%;
+            padding: 12px;
+            background: #0d1117;
+            border: 1px solid #30363d;
+            border-radius: 8px;
+            color: white;
+            font-size: 1rem;
+            outline: none;
+        }
+        input:focus {
+            border-color: #00ff7f;
+        }
+        button {
+            width: 100%;
+            padding: 15px;
+            background: #00ff7f;
+            color: #0b0e11;
+            border: none;
+            border-radius: 10px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        button:active {
+            transform: scale(0.95);
+        }
+        #res-box {
+            margin-top: 25px;
+            padding: 15px;
+            background: #0d1117;
+            border-radius: 10px;
+            border-left: 5px solid #00ff7f;
+            display: none; /* Caché par défaut */
+        }
+        .result-val {
+            font-size: 1.4rem;
+            color: #00ff7f;
+            display: block;
+            margin-top: 5px;
+        }
+        .info {
+            font-size: 0.8rem;
+            color: #8b949e;
+            margin-top: 15px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>Géo Analytique 1ère C</h1>
+    
+    <div class="section">
+        <label>Coordonnées du point M (x0 ; y0)</label>
+        <div class="input-row">
+            <input type="number" id="x0" placeholder="x0">
+            <input type="number" id="y0" placeholder="y0">
+        </div>
+    </div>
+
+    <div class="section">
+        <label>Droite (D) : Ax + By + C = 0</label>
+        <div class="input-row">
+            <input type="number" id="A" placeholder="A">
+            <input type="number" id="B" placeholder="B">
+            <input type="number" id="C" placeholder="C">
+        </div>
+    </div>
+
+    <button onclick="calculer()">CALCULER LA DISTANCE</button>
+
+    <div id="res-box">
+        <label>Distance d(M, (D)) :</label>
+        <span id="valeur" class="result-val">0</span>
+        <p id="statut" style="font-size: 0.85rem; margin-top: 10px;"></p>
+    </div>
+
+    <p class="info">Propulsé par le génie de Yannick 🚀</p>
+</div>
+
+<script>
+    function calculer() {
+        // Récupération des données
+        const x0 = parseFloat(document.getElementById('x0').value);
+        const y0 = parseFloat(document.getElementById('y0').value);
+        const A = parseFloat(document.getElementById('A').value);
+        const B = parseFloat(document.getElementById('B').value);
+        const C = parseFloat(document.getElementById('C').value);
+
+        // Éléments d'affichage
+        const box = document.getElementById('res-box');
+        const affichageValeur = document.getElementById('valeur');
+        const affichageStatut = document.getElementById('statut');
+
+        // Sécurité : on vérifie que tout est rempli
+        if ([x0, y0, A, B, C].some(isNaN)) {
+            alert("Remplis toutes les cases avant de lancer, frérot !");
+            return;
+        }
+
+        // Formule de 1ère C : d = |A*x0 + B*y0 + C| / sqrt(A² + B²)
+        const numerateur = Math.abs(A * x0 + B * y0 + C);
+        const denominateur = Math.sqrt(Math.pow(A, 2) + Math.pow(B, 2));
+
+        if (denominateur === 0) {
+            alert("Erreur : A et B ne peuvent pas être nuls tous les deux !");
+            return;
+        }
+
+        const distance = numerateur / denominateur;
+
+        // Affichage du résultat
+        box.style.display = "block";
+        affichageValeur.innerText = distance.toFixed(4);
+
+        // Petit bonus : dire si le point est sur la droite
+        if (distance === 0) {
+            affichageStatut.innerText = "🎯 Le point M appartient à la droite (D).";
+            affichageStatut.style.color = "#00ff7f";
+        } else {
+            affichageStatut.innerText = "Le point M n'est pas sur la droite.";
+            affichageStatut.style.color = "#8b949e";
+        }
+    }
+</script>
+
+</body>
+</html>
